@@ -2749,3 +2749,8 @@ html {
     line-height: 1.35;
   }
 }
+
+/* images carry width/height attributes (reserves space, no layout shift); let CSS-sized images keep their own height */
+:where(img[height]) {
+  height: auto;
+}

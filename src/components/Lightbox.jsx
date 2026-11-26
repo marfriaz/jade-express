@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import Img from "./Img.jsx";
 
 export default function Lightbox({ images, index, onClose, onChange }) {
   const closeRef = useRef(null);
@@ -91,7 +92,7 @@ export default function Lightbox({ images, index, onClose, onChange }) {
           else if (dx < -50) next();
         }}
       >
-        <img src={img.src} alt={img.alt} />
+        <Img src={img.src} alt={img.alt} sizes="100vw" loading="eager" />
         <figcaption>
           {index + 1} / {count}
           {img.area ? ` · ${img.area}` : ""}

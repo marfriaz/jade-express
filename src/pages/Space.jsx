@@ -5,6 +5,8 @@ import Gallery from "../components/Gallery.jsx";
 import RelatedSpaces from "../components/RelatedSpaces.jsx";
 import StickyBar from "../components/StickyBar.jsx";
 import NotFound from "./NotFound.jsx";
+import Img from "../components/Img.jsx";
+import { track } from "../analytics.js";
 
 // Splits the details rows into two columns of about equal height (by how much text each row holds),
 // keeping the master field order. Short sheets stay in one column.
@@ -32,6 +34,11 @@ export default function Space() {
   const introRef = useRef(null);
   const [introGone, setIntroGone] = useState(false);
   const [footerIn, setFooterIn] = useState(false);
+
+  // Individual space page visit (an interest signal; the inquiry itself is tracked separately).
+  useEffect(() => {
+    if (space) track("view_space", { space_slug: space.slug, space_name: space.name });
+  }, [space?.slug]);
 
   // Phones and tablets: slide the fixed "inquire" bar up once the intro has scrolled out of view,
   // and tuck it away again when the footer arrives.
@@ -74,7 +81,7 @@ export default function Space() {
           </Link>
           <h1 className="h1 h1--xl">{space.name.toLowerCase()}.</h1>
           <div className="space-top__photo">
-            <img src={cover.src} alt={cover.alt} />
+            <Img src={cover.src} alt={cover.alt} sizes="(min-width: 1280px) 1184px, 100vw" priority />
             {space.placeholder && <span className="photo-note">photos coming soon</span>}
           </div>
           <div className="space-top__text" ref={introRef}>

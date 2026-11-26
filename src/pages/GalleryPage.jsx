@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { galleryEvents } from "../data/galleryEvents.js";
 import Lightbox from "../components/Lightbox.jsx";
+import Img from "../components/Img.jsx";
 
 export default function GalleryPage() {
   const [active, setActive] = useState(null); // { event, index }
@@ -65,11 +66,11 @@ export default function GalleryPage() {
                           aria-label={`Open ${ev.title} photo ${n} of ${ev.photos.length}`}
                           onClick={() => setActive({ event: evIndex, index: stills.indexOf(img) })}
                         >
-                          <img
-                            src={img.ratio > 0.8 ? img.src : img.thumb || img.src}
+                          <Img
+                            src={img.src}
                             alt={img.alt}
+                            sizes="(min-width: 900px) 40vw, 80vw"
                             style={img.pos ? { objectPosition: img.pos } : undefined}
-                            loading="lazy"
                           />
                         </button>
                       );

@@ -52,9 +52,8 @@ for (const route of routes) {
 // Unknown URLs still get the app (and a noindex tag) through the existing rewrite.
 await writeFile(path.join(dist, "404.html"), await page("/__not-found__"));
 
-const today = new Date().toISOString().slice(0, 10);
 const urls = routes
-  .map((r) => `  <url><loc>${ORIGIN}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`)
+  .map((r) => `  <url><loc>${ORIGIN}${r === "/" ? "/" : r}</loc></url>`)
   .join("\n");
 await writeFile(
   path.join(dist, "sitemap.xml"),

@@ -4,6 +4,7 @@ import { spaces } from "../data/spaces.js";
 import SpaceCard from "../components/SpaceCard.jsx";
 import InquiryForm from "../components/InquiryForm.jsx";
 import ScaledEmbed from "../components/ScaledEmbed.jsx";
+import Img from "../components/Img.jsx";
 
 export default function Home() {
   const featured = spaces.filter((s) => s.featured);
@@ -14,10 +15,12 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img
+        <Img
           className="hero__img"
           src="/images/home/hero.webp"
           alt="Exposed brick and timber loft with wood floors and built-in bookshelves"
+          sizes="100vw"
+          priority
         />
         <div className="hero__shade" />
         <div className="container hero__content">
@@ -47,7 +50,7 @@ export default function Home() {
           <div className="paths">
             {site.paths.map((p) => (
               <Link key={p.title} to={p.to} className="path">
-                <img src={p.image} alt={p.alt} loading="lazy" />
+                <Img src={p.image} alt={p.alt} sizes="(min-width: 900px) 50vw, 100vw" />
                 <h2 className="h2 h2--md">{p.title}</h2>
                 <p className="light-muted">{p.text}</p>
                 <span className="text-link text-link--caps">{p.cta} &rarr;</span>
@@ -109,7 +112,7 @@ export default function Home() {
                       {img.embed ? (
                         <ScaledEmbed url={img.embed} title={img.alt} height={img.height} />
                       ) : (
-                        <img src={img.src} alt={img.alt} loading="lazy" />
+                        <Img src={img.src} alt={img.alt} sizes="(min-width: 900px) 33vw, 50vw" />
                       )}
                     </div>
                   );
@@ -129,7 +132,7 @@ export default function Home() {
                     className="insta__tile"
                     aria-label={`${p.alt} (opens Instagram)`}
                   >
-                    <img src={p.src} alt={p.alt} loading="lazy" />
+                    <Img src={p.src} alt={p.alt} sizes="(min-width: 900px) 33vw, 50vw" />
                   </a>
                 ))}
               </div>
@@ -142,7 +145,7 @@ export default function Home() {
       </section>
 
       <section className="who">
-        <img src="/images/home/who-we-are.webp" alt="" className="who__img" loading="lazy" />
+        <Img src="/images/home/who-we-are.webp" alt="" className="who__img" sizes="(min-width: 900px) 50vw, 100vw" />
         <div className="who__shade" />
         <div className="container who__content">
           <span className="label label--light">who we are</span>

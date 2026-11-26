@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import site from "../data/site.js";
 import PrivacyPolicy from "./PrivacyPolicy.jsx";
 import { seoFor, applySeo } from "../seo.js";
+import { trackPageView } from "../analytics.js";
 
 const links = [
   { to: "/workspaces", label: "Workspaces" },
@@ -26,7 +27,9 @@ export default function Layout() {
 
   // Page title, description and share preview for the current page (not visible on the page).
   useEffect(() => {
-    applySeo(seoFor(pathname));
+    const seo = seoFor(pathname);
+    applySeo(seo);
+    trackPageView(pathname, seo.title);
   }, [pathname]);
 
   // On every page change, jump straight to the top (or to the #section). The site's CSS uses smooth
@@ -120,7 +123,8 @@ export default function Layout() {
           </div>
         </div>
       </footer>
-      <PrivacyPolicy open={policyOpen} onClose={() => setPolicyOpen(false)} />
+      {/* mounted only when opened, so the policy text is not repeated in every page's HTML */}
+      {policyOpen && <PrivacyPolicy open={policyOpen} onClose={() => setPolicyOpen(false)} />}
     </>
   );
 }

@@ -12,13 +12,15 @@
 
 // Builds the photo list for a folder with `count` photos.
 // `areas` optionally maps a photo number to a gallery tab name, like { 1: "entry" }.
-function photos(slug, count, altBase, areas = {}) {
+// `alts` optionally maps a photo number to a description of what the photo shows (used as its alt text);
+// photos without one fall back to "<altBase>, photo N".
+function photos(slug, count, altBase, areas = {}, alts = {}) {
   return Array.from({ length: count }, (_, i) => {
     const n = String(i + 1).padStart(2, "0");
     return {
       src: `/images/${slug}/${n}.jpg`,
       thumb: `/images/${slug}/${n}-sm.jpg`,
-      alt: `${altBase}, photo ${i + 1}`,
+      alt: alts[i + 1] || `${altBase}, photo ${i + 1}`,
       area: areas[i + 1] || null,
     };
   });
@@ -47,6 +49,120 @@ function range(from, to, value) {
   for (let i = from; i <= to; i++) out[i] = value;
   return out;
 }
+
+const loftAlts = {
+    1: "Entry with a reclaimed wood wall and slatted wood divider",
+    2: "Brick entry vestibule with a wood-clad bench and glass doors",
+    3: "Soundproof room with gray walls, a patterned rug, and hardwood floors",
+    4: "Soundproof room with gray walls and track lighting",
+    5: "Empty gray room with white trim and a door",
+    6: "Brick wall with large black-framed windows over a hardwood floor",
+    7: "Open room with brick walls, windows, and exposed timber beams",
+    8: "Built-in bookshelves that open to the hidden room",
+    9: "Kitchen with an island, stainless refrigerator, wood cabinets, and a chandelier",
+    10: "Long open loft with built-in bookshelves and a timber ceiling",
+    11: "Loft with bookshelves, pendant lights, and a red curtain at the far end",
+    12: "Long table and chairs along a brick wall under pendant lights",
+    13: "Seating area and tables under a timber ceiling beside a bookshelf wall",
+    14: "Screening room with a projection screen and blue curtains",
+    15: "Projection screen framed by blue curtains and timber columns",
+    16: "Reclaimed wood accent wall with white chairs and a plant",
+    17: "Skylights, timber beams, and a blue curtain over the hardwood floor",
+    18: "Chairs below a skylight, with the blue curtain and screen beyond",
+    19: "Skylit passage with timber beams leading to side rooms",
+    20: "White wall and timber beams at the end of the loft",
+    21: "Brick wall with industrial windows and a hardwood floor",
+    22: "Glass-walled room off the open floor",
+    23: "Bookshelf wall with a long table and chairs under pendant lights",
+    24: "Tall bookshelves with a ladder behind a long wooden table",
+    25: "Long table with chairs in front of a red curtain",
+    26: "Kitchen island and cabinets under a chandelier beside the lounge area",
+    27: "Table and chairs beneath pendant lights and a skylight",
+    28: "Hallway with a colorful poster wall",
+    29: "Brick-walled staircase leading up to the loft",
+    30: "Reclaimed wood landing with brick walls and steps",
+  };
+
+const studioAlts = {
+    1: "Open floor with white columns, ductwork, and warehouse windows",
+    2: "Concrete floor with sunlight patterns between white columns",
+    3: "Tall factory windows casting light across the concrete floor",
+    4: "Open doorway from the studio onto the courtyard seating area",
+    5: "Courtyard terrace with long tables and plants outside the studio",
+    6: "Open floor with white columns facing the windows",
+    7: "Sunlit concrete floor beneath tall industrial windows",
+    8: "Glass double doors and a large dark door at the end of the studio",
+    9: "Paved courtyard beside a tall brick wall",
+    10: "Courtyard with a two-story gray industrial building",
+    11: "Open floor with columns and exposed ductwork",
+  };
+
+const unit4Alts = {
+    1: "Private office with a white brick wall and concrete floor",
+    2: "Private office doorway with a blue door",
+    3: "Private office with an open blue door",
+    4: "Hallway with private offices and a blue door",
+    5: "Glass-walled offices along the open workspace",
+    6: "Glass-partitioned conference room with a window",
+    7: "Kitchen area with white cabinets and wall shelves",
+    8: "Open workspace with large windows, red pipes, and glass partitions",
+    9: "Open workspace with white columns and glass partitions",
+    10: "Private restroom beside the entry doors and windows",
+    11: "Private restroom with a vanity and sink",
+    12: "Sunlit room with large brick-framed windows",
+    13: "Room with a window, gray walls, and red pipes",
+    14: "Corridor with a wood staircase and metal doors",
+    15: "Freight elevator with a hardwood floor",
+    16: "Entry area with plants and a wood-clad wall",
+  };
+
+const unit3Alts = {
+    1: "Entry with plants, a wood bench, and a glass door under a timber ceiling",
+    2: "Studio 2D entry door with a wood bench",
+    3: "White-walled room with a hardwood floor",
+    4: "Open workspace with a glass-walled conference room",
+    5: "Open workspace with large windows and glass partitions",
+    6: "Long open workspace under exposed timber beams",
+    7: "Open workspace with windows and a green kitchenette",
+    8: "Open workspace with track lighting and a kitchenette",
+    9: "Kitchenette with green cabinets and a dishwasher",
+    10: "Open workspace with timber beams and columns",
+    11: "Glass-partitioned office corner",
+    12: "Hallway with a red mat leading to the entry",
+  };
+
+const suite2gAlts = {
+    1: "Glass and wood partition walls over a hardwood floor",
+    2: "Corridor along glass partitions",
+    3: "White-walled private office with a hardwood floor",
+    4: "Tall windows with a view of brick buildings, beside a wood-framed glass door",
+    5: "Window wall along the corridor",
+    6: "Room with a chandelier and a glass-paneled door",
+    7: "Open space with a timber ceiling and partition walls",
+    8: "Room with tall windows, white curtains, and a chandelier",
+    9: "Open floor with glass partition walls under timber beams",
+    10: "Kitchen and gathering area with white cabinets and a stainless refrigerator",
+    11: "Windows and kitchen area along the open floor",
+    12: "Gray-walled room with a large window",
+    13: "Tall windows beside a glass partition wall",
+    14: "Glass partitions and open space under timber beams",
+    15: "Open space with the kitchen area and timber beams",
+  };
+
+const unit5Alts = {
+    1: "Studio with a slate tile floor, timber ceiling, and tall windows",
+    2: "Glass-paned doors and a frosted partition over a slate tile floor",
+  };
+
+const courtyardAlts = {
+    1: "Patio seating with picnic tables and plants beside the gray building",
+    2: "Red brick wall with a black steel door and canopy",
+    3: "Gray industrial building and a raised planter terrace facing the paved courtyard",
+    5: "Two-story gray building with a rust-colored awning and planters facing the courtyard",
+    7: "Gray building with an awning, plants, and glass doors opening to the patio",
+    9: "View across the courtyard to a brick wall from the terrace railing",
+    10: "Terrace with a table and benches beside the brick wall",
+  };
 
 const loftAreas = {
   ...range(1, 2, "entry"),
@@ -113,7 +229,7 @@ const allSpaces = [
     related: ["the-courtyard", "the-studio", "studio-1a"],
     popularFor: ["creative work", "productions", "gatherings"],
     cover: 11,
-    images: photos("loft", 30, "the loft", loftAreas),
+    images: photos("loft", 30, "the loft", loftAreas, loftAlts),
   },
 
   {
@@ -158,7 +274,7 @@ const allSpaces = [
         alt: "Aerial view of the courtyard and surrounding gray industrial buildings",
         area: null,
       },
-      ...photos("courtyard", 17, "the courtyard").filter((_, i) =>
+      ...photos("courtyard", 17, "the courtyard", {}, courtyardAlts).filter((_, i) =>
         [1, 2, 3, 5, 7, 9, 10].includes(i + 1)
       ),
     ],
@@ -195,7 +311,7 @@ const allSpaces = [
       ...range(6, 8, "studio"),
       ...range(9, 10, "exterior"),
       11: "studio",
-    }),
+    }, studioAlts),
   },
 
   // Leasable studio and office suites. Specs follow the leasing brochure (LoopNet where it adds detail).
@@ -226,7 +342,7 @@ const allSpaces = [
     related: ["the-studio", "studio-2g", "studio-2d"],
     popularFor: ["creative teams", "offices", "studios"],
     cover: 8,
-    images: photos("unit-4", 16, "studio 1A"),
+    images: photos("unit-4", 16, "studio 1A", {}, unit4Alts),
   },
   // PHOTOS NEEDED: no photos yet for Studio 1D. Add them to public/images/studio-1d/ and
   // swap the `images` line for photos("studio-1d", <count>, "studio 1D"), then delete `placeholder: true`.
@@ -281,7 +397,7 @@ const allSpaces = [
     related: ["studio-2g", "studio-1a", "studio-2h"],
     popularFor: ["creative teams", "offices", "studios"],
     cover: 7,
-    images: photos("unit-3", 12, "studio 2D"),
+    images: photos("unit-3", 12, "studio 2D", {}, unit3Alts),
   },
   {
     slug: "studio-2g",
@@ -309,7 +425,7 @@ const allSpaces = [
     related: ["studio-2d", "studio-1a", "the-loft"],
     popularFor: ["growing teams", "creative offices", "studios"],
     cover: 7,
-    images: photos("suite-2g", 15, "studio 2G"),
+    images: photos("suite-2g", 15, "studio 2G", {}, suite2gAlts),
   },
   {
     slug: "studio-2h",
@@ -336,7 +452,7 @@ const allSpaces = [
     related: ["studio-2d", "studio-1a", "studio-2g"],
     popularFor: ["small teams", "studios", "independent practices"],
     cover: 1,
-    images: photos("unit-5", 2, "studio 2H"),
+    images: photos("unit-5", 2, "studio 2H", {}, unit5Alts),
   },
 
 ];

@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
 import { coverOf } from "../data/spaces.js";
+import Img from "./Img.jsx";
 
 export default function SpaceCard({ space, showTags = true }) {
   const cover = coverOf(space);
   return (
     <Link to={`/spaces/${space.slug}`} className="card">
-      <img
-        className="card__img"
-        src={cover.thumb || cover.src}
-        alt={cover.alt}
-        loading="lazy"
-      />
+      <Img className="card__img" src={cover.src} alt={cover.alt} sizes="(min-width: 700px) 50vw, 100vw" />
       <div className="card__head">
         <h3 className="h3">{space.name}</h3>
         {space.sqft && <span className="muted small-strong">{space.sqft} sq ft</span>}

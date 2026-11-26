@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import site from "../data/site.js";
+import Img from "./Img.jsx";
 
 export default function Leasing() {
   const { leasing } = site;
@@ -29,7 +30,7 @@ export default function Leasing() {
         </div>
         <div className="photo-grid-2">
           {leasing.images.map((img) => (
-            <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />
+            <Img key={img.src} src={img.src} alt={img.alt} sizes="(min-width: 900px) 50vw, 100vw" />
           ))}
         </div>
       </div>

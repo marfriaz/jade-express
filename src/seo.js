@@ -7,7 +7,6 @@ import { spaces } from "./data/spaces.js";
 export const ORIGIN = "https://wilsonandbay.com";
 const BRAND = "Wilson & Bay";
 
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const titleCase = (s) =>
   s.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(\d+)([a-z])\b/g, (_, n, l) => n + l.toUpperCase());
 const sentences = (s) => s.replace(/(^|[.!?]\s+)([a-z])/g, (_, a, b) => a + b.toUpperCase());
@@ -19,36 +18,83 @@ function trim(text, max = 155) {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\-–]+$/, "") + "…";
 }
 
+// One search intent per page, so pages don't compete with each other:
+//   home        creative spaces in the Arts District (brand + overview)
+//   workspaces  creative office / studio space for lease
+//   events      event, film and photo space rentals
+//   spaces      browsing every space
+//   gallery     past events, productions and projects
 const pages = {
   "/": {
-    title: `${BRAND} | Creative Studios & Event Spaces in the Arts District, Los Angeles`,
+    title: `Creative Spaces in the Los Angeles Arts District | ${BRAND}`,
     description:
-      "A creative campus in the Arts District of Downtown Los Angeles. Studios, offices, and event spaces for rent.",
+      "A family-owned creative campus in the Arts District of Downtown Los Angeles: studios and offices to lease, plus event, film, and photo spaces to rent.",
+    imageAlt: "Exposed brick and timber loft with wood floors and built-in bookshelves",
   },
   "/workspaces": {
-    title: `Studios & Creative Offices for Lease, Arts District LA | ${BRAND}`,
+    ogImage: "/og/workspaces.jpg",
+    title: `Creative Office & Studio Space for Lease in DTLA | ${BRAND}`,
     description:
-      "Private studios and creative offices to lease on a family-owned campus in the Arts District of Downtown Los Angeles, from 1,100 to 15,000+ sq ft with gated parking.",
+      "Creative offices and studios for lease in the Arts District of Downtown Los Angeles. 1,100–7,000 sq ft, flexible lease terms, and gated on-site parking.",
+    crumb: "Workspaces",
+    imageAlt: "Open studio with timber ceilings and wood floors",
   },
   "/events": {
-    title: `Event Venue & Production Space, Arts District LA | ${BRAND}`,
+    ogImage: "/og/events.jpg",
+    title: `Event Space, Film & Photo Locations in DTLA | ${BRAND}`,
     description:
-      "Rent a loft, courtyard, or studio for events, productions, pop-ups, and private dinners in the Arts District of Downtown Los Angeles.",
+      "Rent an industrial loft, outdoor courtyard, or open studio in Downtown Los Angeles for events, film and photo shoots, brand activations, and productions.",
+    crumb: "Events & Productions",
+    imageAlt: "Brick loft with a lounge area and large windows",
   },
   "/spaces": {
-    title: `All Spaces | ${BRAND}`,
+    ogImage: "/og/spaces.jpg",
+    title: `Creative & Industrial Spaces in DTLA | ${BRAND}`,
     description:
-      "Browse every space at Wilson & Bay: the loft, courtyard, studio, and private studios for rent in the Arts District of Downtown Los Angeles.",
+      "Browse the loft, courtyard, studio, and private studios at Wilson & Bay: creative and industrial spaces to rent or lease in the Arts District of Downtown LA.",
+    crumb: "Spaces",
+    imageAlt: "Industrial loft with exposed brick and timber beams",
   },
   "/gallery": {
-    title: `Gallery | ${BRAND}`,
+    ogImage: "/og/gallery.jpg",
+    title: `Gallery: Events, Productions & Creative Projects | ${BRAND}`,
     description:
       "Events, productions, and creative projects that have come to life at Wilson & Bay in the Arts District of Downtown Los Angeles.",
+    crumb: "Gallery",
+    imageAlt: "Event in the loft at Wilson & Bay",
   },
   "/contact": {
-    title: `Contact & Inquiries | ${BRAND}`,
-    description: `Inquire about renting a space, scheduling a visit, or leasing a studio at Wilson & Bay, ${site.address}.`,
+    title: `Contact & Inquiries: Lease or Rent a Space | ${BRAND}`,
+    description: `Inquire about leasing a studio, renting a space, or scheduling a visit at Wilson & Bay, ${site.address}.`,
+    crumb: "Contact",
+    imageAlt: "Wilson & Bay in the Arts District, Los Angeles",
   },
+};
+
+// Search-focused titles and descriptions for the space pages. The visible page headings stay as designed.
+const spacePages = {
+  "the-loft": {
+    title: `Industrial Loft Rental & Production Space in LA | ${BRAND}`,
+    description:
+      "A 7,000 sq ft industrial loft in Downtown LA's Arts District with exposed brick, timber beams, and a screening room. Rent it for events and productions.",
+  },
+  "the-courtyard": {
+    title: `Outdoor Event & Production Space in DTLA | ${BRAND}`,
+    description:
+      "A gated 15,000+ sq ft outdoor courtyard framed by historic brick buildings in Downtown LA's Arts District. Rent it for events and productions.",
+  },
+  "the-studio": {
+    title: `Industrial Studio & Production Space in DTLA | ${BRAND}`,
+    description:
+      "A 5,000 sq ft open industrial studio with high ceilings, concrete floors, and natural light, opening onto the courtyard in Downtown LA's Arts District.",
+  },
+};
+// Numbered studios: square footage and what is distinctive about each (from the space data).
+const studioFeatures = {
+  "studio-1a": "18-foot ceilings, concrete floors, four private offices, and a conference room.",
+  "studio-2d": "Exposed timber beams, large windows, hardwood floors, and dual entrances.",
+  "studio-2g": "Exposed timber beams, industrial windows, seven private offices, and a media room.",
+  "studio-2h": "Exposed timber beams, large windows, a separate office, and a private restroom.",
 };
 
 export const routes = [...Object.keys(pages), ...spaces.map((s) => `/spaces/${s.slug}`)];
@@ -67,6 +113,8 @@ function organization() {
     email: site.email,
     foundingDate: "1995",
     image: ORIGIN + "/og/home.jpg",
+    logo: ORIGIN + "/icon-512.png",
+    contactPoint: { "@type": "ContactPoint", contactType: "inquiries", email: site.email },
     address: {
       "@type": "PostalAddress",
       streetAddress: street,
@@ -96,7 +144,8 @@ export function seoFor(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   let title = pages[path]?.title;
   let description = pages[path]?.description;
-  let image = ORIGIN + "/og/home.jpg"; // 1200x630 share images live in public/og/
+  let image = ORIGIN + (pages[path]?.ogImage || "/og/home.jpg"); // 1200x630 share images live in public/og/
+  let imageAlt = pages[path]?.imageAlt;
   const graph = [];
 
   if (path === "/") {
@@ -111,8 +160,16 @@ export function seoFor(pathname) {
     const space = spaces.find((s) => `/spaces/${s.slug}` === path);
     if (space) {
       const label = titleCase(space.name);
-      title = `${label}${space.sqft ? `, ${space.sqft} sq ft` : ""} | Arts District LA | ${BRAND}`;
-      description = trim(sentences(space.summary));
+      const custom = spacePages[space.slug];
+      title =
+        custom?.title ||
+        `${label}${space.sqft ? `, ${space.sqft} sq ft` : ""} Creative Office for Lease | ${BRAND}`;
+      description =
+        custom?.description ||
+        trim(
+          `${space.sqft ? `${space.sqft} sq ft studio` : "Studio"} for lease in the Arts District of Downtown LA: ${(studioFeatures[space.slug] || "").replace(/^./, (c) => c.toLowerCase())}`
+        );
+      imageAlt = `${label} at Wilson & Bay`;
       image = `${ORIGIN}/og/${space.slug}.jpg`;
       graph.push(
         {
@@ -135,8 +192,15 @@ export function seoFor(pathname) {
       );
     }
   } else if (pages[path]) {
-    const name = path.slice(1).split("/")[0];
-    graph.push(crumbs([["Home", "/"], [cap(name), path]]));
+    graph.push(crumbs([["Home", "/"], [pages[path].crumb, path]]));
+    if (path === "/spaces") {
+      graph.push({
+        "@type": "ItemList",
+        itemListElement: spaces
+          .filter((sp) => !sp.placeholder)
+          .map((sp, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/spaces/${sp.slug}`, name: titleCase(sp.name) })),
+      });
+    }
   }
 
   return {
@@ -145,6 +209,7 @@ export function seoFor(pathname) {
     description: description || pages["/"].description,
     canonical: ORIGIN + (path === "/" ? "/" : path),
     image,
+    imageAlt: imageAlt || pages["/"].imageAlt,
     robots: title ? null : "noindex",
     jsonLd: graph.length ? { "@context": "https://schema.org", "@graph": graph } : null,
   };
@@ -168,7 +233,9 @@ export function headHtml(seo) {
     m("property", "og:image", seo.image),
     m("property", "og:image:width", "1200"),
     m("property", "og:image:height", "630"),
-    m("property", "og:image:alt", seo.title),
+    m("property", "og:image:alt", seo.imageAlt),
+    m("property", "og:locale", "en_US"),
+    m("name", "twitter:image:alt", seo.imageAlt),
     m("name", "twitter:card", "summary_large_image"),
     m("name", "twitter:title", seo.title),
     m("name", "twitter:description", seo.description),
@@ -208,6 +275,8 @@ export function applySeo(seo) {
   metaSet("property", "og:description", seo.description);
   metaSet("property", "og:url", seo.canonical);
   metaSet("property", "og:image", seo.image);
+  metaSet("property", "og:image:alt", seo.imageAlt);
+  metaSet("name", "twitter:image:alt", seo.imageAlt);
   metaSet("name", "twitter:title", seo.title);
   metaSet("name", "twitter:description", seo.description);
   metaSet("name", "twitter:image", seo.image);

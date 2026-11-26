@@ -4,6 +4,7 @@ import { getSpace } from "../data/spaces.js";
 import SpaceCard from "../components/SpaceCard.jsx";
 import SectionCta from "../components/SectionCta.jsx";
 import CtaBand from "../components/CtaBand.jsx";
+import Img from "../components/Img.jsx";
 
 export default function Events() {
   const page = site.eventsPage;
@@ -22,7 +23,7 @@ export default function Events() {
             </Link>
           </div>
           <div className="page-open__media">
-            <img src={page.image.src} alt={page.image.alt} style={{ objectPosition: page.image.pos }} />
+            <Img src={page.image.src} alt={page.image.alt} sizes="100vw" priority style={{ objectPosition: page.image.pos }} />
           </div>
         </div>
       </section>
@@ -36,7 +37,7 @@ export default function Events() {
           <ul className="possible__grid">
             {page.possibilities.map((p) => (
               <li key={p.label}>
-                <img src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: p.pos }} />
+                <Img src={p.src} alt={p.alt} sizes="(min-width: 900px) 25vw, 50vw" style={{ objectPosition: p.pos }} />
                 <span>{p.label}</span>
               </li>
             ))}
@@ -59,11 +60,11 @@ export default function Events() {
           <SectionCta to="/spaces">view all spaces</SectionCta>
 
           <div className="combo">
-            <img
+            <Img
               className="combo__img"
               src={page.combo.image.src}
               alt={page.combo.image.alt}
-              loading="lazy"
+              sizes="(min-width: 900px) 50vw, 100vw"
               style={{ objectPosition: page.combo.image.pos }}
             />
             <div className="combo__text stack">

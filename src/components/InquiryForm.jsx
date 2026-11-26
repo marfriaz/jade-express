@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import site from "../data/site.js";
 import { spaces } from "../data/spaces.js";
+import { trackInquiry } from "../analytics.js";
 
 const interests = [
   "a workspace or studio",
@@ -53,6 +54,9 @@ export default function InquiryForm({ dark = false }) {
     const form = e.currentTarget;
     const data = new FormData(form);
     if (data.get("_gotcha")) return; // spam trap
+    // Only the inquiry type and space slug go to analytics, never the visitor's details.
+    const slug = spaces.find((s) => s.name === data.get("space"))?.slug;
+    const interest = String(data.get("interest") || "");
 
     if (site.formEndpoint) {
       setStatus("sending");
@@ -64,6 +68,7 @@ export default function InquiryForm({ dark = false }) {
         });
         if (res.ok) {
           setStatus("sent");
+          trackInquiry({ interest, spaceSlug: slug, confirmed: true });
           form.reset();
         } else {
           setStatus("error");
@@ -92,6 +97,7 @@ export default function InquiryForm({ dark = false }) {
       `mailto:${site.email}?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
     setStatus("mailto");
+    trackInquiry({ interest, spaceSlug: slug, confirmed: false });
   }
 
   return (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Lightbox from "./Lightbox.jsx";
+import Img from "./Img.jsx";
 
 // Photo counts that make a complete grid; any other count is trimmed down to the next one that does.
 const COMPLETE = [1, 2, 3, 4, 6, 7];
@@ -62,10 +63,10 @@ export default function Gallery({ images, preview, title = "photos.", id }) {
               aria-label={`Open photo ${i + 1}`}
               onClick={() => setBox({ list: images, index: images.indexOf(img) })}
             >
-              <img
-                src={wide.includes(i) ? img.src : img.thumb || img.src}
+              <Img
+                src={img.src}
                 alt={img.alt}
-                loading={i < 2 ? "eager" : "lazy"}
+                sizes={wide.includes(i) ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"}
               />
             </button>
           ))}
@@ -119,7 +120,7 @@ export default function Gallery({ images, preview, title = "photos.", id }) {
                   aria-label={`Open photo ${i + 1}`}
                   onClick={() => setBox({ list: shown, index: i })}
                 >
-                  <img src={img.thumb || img.src} alt={img.alt} loading="lazy" />
+                  <Img src={img.src} alt={img.alt} sizes="(min-width: 900px) 25vw, 50vw" />
                 </button>
               ))}
             </div>

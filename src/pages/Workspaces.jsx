@@ -4,6 +4,7 @@ import { getSpace } from "../data/spaces.js";
 import SpaceCard from "../components/SpaceCard.jsx";
 import SectionCta from "../components/SectionCta.jsx";
 import CtaBand from "../components/CtaBand.jsx";
+import Img from "../components/Img.jsx";
 
 export default function Workspaces() {
   const page = site.workspacesPage;
@@ -23,7 +24,7 @@ export default function Workspaces() {
           </div>
           <div className="page-open__media page-open__media--pair">
             {page.images.map((img) => (
-              <img key={img.src} src={img.src} alt={img.alt} style={{ objectPosition: img.pos }} />
+              <Img key={img.src} src={img.src} alt={img.alt} sizes="50vw" priority style={{ objectPosition: img.pos }} />
             ))}
           </div>
         </div>
