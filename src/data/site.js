@@ -72,17 +72,6 @@ const site = {
   whoWeAre:
     "wilson & bay is a creative campus at the corner of wilson & bay streets in downtown Los Angeles arts district. proudly family-owned and operated since 1995.",
 
-  // Event photos for the gallery (public/images/events/NN.jpg + NN-sm.jpg).
-  events: Array.from({ length: 29 }, (_, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    return {
-      src: `/images/events/${n}.jpg`,
-      thumb: `/images/events/${n}-sm.jpg`,
-      alt: `Guests at an event in the loft, photo ${i + 1}`,
-      space: "events",
-    };
-  }),
-
   life: {
     title: "life at wilson & bay",
     text: "workdays, shoots, markets, dinners, and everything in between.",

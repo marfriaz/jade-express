@@ -26,24 +26,6 @@ function photos(slug, count, altBase, areas = {}, alts = {}) {
   });
 }
 
-// Event photos from the courtyard (public/images/courtyard-events/NN.jpg + NN-sm.jpg), grouped by event:
-// birthday party (01, 04, 05), April pop-up market (02, 06, 07), June pop-up market (03, 08, 09).
-export const courtyardEventPhotos = [
-  ["01", "pink balloon arches and striped tent at a birthday party in the courtyard"],
-  ["04", "balloon installation and pink backdrop at a birthday party in the courtyard"],
-  ["05", "birthday party tent and balloon arches set up in the courtyard"],
-  ["02", "vendor booths at a pop-up market in the courtyard"],
-  ["06", "vendors with plants and tables at a pop-up market in the courtyard"],
-  ["07", "vendor tables at a pop-up market in the courtyard"],
-  ["03", "shoppers browsing racks at a pop-up market in the courtyard"],
-  ["08", "live DJ performing at a pop-up market in the courtyard"],
-  ["09", "colorful vendor booth at a pop-up market in the courtyard"],
-].map(([n, alt]) => ({
-  src: `/images/courtyard-events/${n}.jpg`,
-  thumb: `/images/courtyard-events/${n}-sm.jpg`,
-  alt,
-}));
-
 function range(from, to, value) {
   const out = {};
   for (let i = from; i <= to; i++) out[i] = value;
